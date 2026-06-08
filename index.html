@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔗 Clase de Inglés — Phrasal Verbs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafe;--bg2:#f0edff;--bg3:#e6dfff;--bg4:#ddd6fe;
+  --purple:#7c3aed;--purple-l:#a78bfa;--purple-xl:#c4b5fd;
+  --purple-d:#4c1d95;--purple-xd:#2e1065;
+  --text:#1e1b4b;--text-dim:#6b7280;--text-med:#4b5563;
+  --success:#059669;--sbg:#d1fae5;--sborder:rgba(5,150,105,.3);
+  --error:#dc2626;--ebg:#fee2e2;--eborder:rgba(220,38,38,.3);
+  --card:#fff;--border:rgba(124,58,237,.15);--bh:rgba(124,58,237,.4);
+  --shadow:rgba(124,58,237,.1);--shadowH:rgba(124,58,237,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.78;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--purple-l);border-radius:3px}
+
+/* ── HEADER ── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,254,.97);backdrop-filter:blur(18px);border-bottom:2px solid rgba(124,58,237,.1);padding:10px 22px 8px;box-shadow:0 2px 20px var(--shadow)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto}
+.hdr-title{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:2.5px}
+.timer{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:900;color:var(--purple-d);background:var(--bg2);padding:4px 14px;border-radius:50px;border:1.5px solid var(--border)}
+.prog-wrap{height:4px;background:var(--bg3);border-radius:2px;margin-top:8px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--purple-d),var(--purple-l));border-radius:2px;width:0%;transition:width 1s linear;box-shadow:0 0 8px rgba(124,58,237,.3)}
+
+/* ── LAYOUT ── */
+main{max-width:980px;margin:0 auto;padding:100px 18px 80px}
+.section{margin-bottom:70px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1.5px solid rgba(124,58,237,.25);border-radius:50px;padding:5px 16px;font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:13px}
+h2.st{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.15;margin-bottom:9px}
+.neon{background:linear-gradient(135deg,var(--purple-d),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:1rem;color:var(--text-dim);margin-bottom:24px}
+.divider{height:2px;background:linear-gradient(90deg,var(--purple) 0%,rgba(167,139,250,.25) 60%,transparent);margin:58px 0;opacity:.3;border-radius:2px}
+
+/* ── WELCOME ── */
+.wcard{background:linear-gradient(135deg,var(--purple-xd) 0%,var(--purple-d) 40%,var(--purple) 80%,var(--purple-l) 100%);border-radius:24px;padding:44px 36px;text-align:center;position:relative;overflow:hidden;color:#fff;box-shadow:0 24px 64px rgba(124,58,237,.38)}
+.wcard::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+.wcard::after{content:'';position:absolute;bottom:-60px;left:-60px;width:210px;height:210px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.wemoji{font-size:4rem;display:block;margin-bottom:16px}
+.wcard h1{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:900;color:#fff;margin-bottom:13px}
+.wcard .lead{font-size:1.07rem;color:rgba(255,255,255,.88);max-width:580px;margin:0 auto 10px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 17px;font-size:.88rem;font-weight:700;color:#fff}
+
+/* ── TIP BOXES ── */
+.tip{background:#fef3c7;border-left:4px solid #f59e0b;border-radius:0 12px 12px 0;padding:13px 18px;margin:16px 0;font-size:.94rem;color:#78350f}
+.tip strong{color:#92400e}
+.info-box{background:var(--bg2);border-left:4px solid var(--purple);border-radius:0 12px 12px 0;padding:13px 18px;margin:16px 0;font-size:.94rem;color:var(--text-med)}
+.info-box strong{color:var(--purple-d)}
+.warn-box{background:#fef2f2;border-left:4px solid var(--error);border-radius:0 12px 12px 0;padding:13px 18px;margin:16px 0;font-size:.94rem;color:#7f1d1d}
+.warn-box strong{color:var(--error)}
+
+/* ── PHRASAL VERB EXPLANATION ── */
+.pv-explain-card{background:var(--card);border:2px solid rgba(124,58,237,.2);border-radius:18px;padding:26px 28px;margin:20px 0;box-shadow:0 4px 24px var(--shadow)}
+.pv-eq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.pv-eq .part{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:900;background:var(--bg2);border:2px solid rgba(124,58,237,.2);border-radius:12px;padding:8px 18px;color:var(--purple-d)}
+.pv-eq .op{font-size:1.6rem;color:var(--purple-l);font-family:'Outfit',sans-serif;font-weight:900}
+.pv-eq .result{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--purple-d),var(--purple));color:#fff;border-radius:12px;padding:8px 18px}
+.pv-eq .meaning{font-size:1rem;color:var(--text-dim);font-weight:700;display:flex;align-items:center;gap:6px}
+.ex-alert{background:var(--ebg);border:1.5px solid var(--eborder);border-radius:12px;padding:13px 18px;font-size:.94rem;color:#7f1d1d;margin:12px 0}
+.ex-alert .wrong{text-decoration:line-through;color:#b91c1c}
+.ex-alert .right{color:var(--success);font-weight:800}
+
+/* ── PHRASAL VERB CATEGORIES ── */
+.cat-block{margin-bottom:40px}
+.cat-header{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--purple-d),var(--purple));border-radius:16px;padding:16px 22px;margin-bottom:16px;color:#fff;box-shadow:0 6px 22px rgba(124,58,237,.3)}
+.cat-icon{font-size:2rem}
+.cat-name{font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800}
+.cat-sub{font-size:.88rem;opacity:.82}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:11px}
+.pvcard{background:var(--card);border:2px solid var(--border);border-radius:15px;padding:15px 16px;cursor:pointer;transition:all .2s ease;box-shadow:0 2px 12px var(--shadow)}
+.pvcard:hover{border-color:var(--purple-l);transform:translateY(-3px);box-shadow:0 10px 28px var(--shadowH)}
+.pvcard:active{transform:translateY(-1px)}
+.pv-word{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:900;color:var(--purple-d);margin-bottom:3px}
+.pv-es{font-size:.88rem;color:var(--text-dim);font-weight:600;margin-bottom:5px}
+.pv-ex{font-size:.77rem;color:var(--text-dim);font-style:italic;line-height:1.4}
+.pv-audio-row{display:flex;align-items:center;gap:6px;margin-top:7px}
+.pv-sbtn{background:var(--bg2);border:1.5px solid var(--border);border-radius:50px;padding:3px 10px;font-size:.72rem;font-weight:700;color:var(--purple);cursor:pointer;transition:all .18s}
+.pv-sbtn:hover{background:var(--bg3)}
+
+/* ── AUDIO CARD ── */
+.acard{background:var(--card);border:2px solid rgba(124,58,237,.18);border-radius:18px;padding:26px 28px;margin-bottom:24px;box-shadow:0 4px 24px var(--shadow)}
+.atop{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:14px}
+.btn-play{background:linear-gradient(135deg,var(--purple-d),var(--purple));border:none;border-radius:50px;padding:11px 26px;font-family:'Outfit',sans-serif;font-size:.96rem;font-weight:700;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .18s;box-shadow:0 4px 16px rgba(124,58,237,.3)}
+.btn-play:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.btn-play:active{transform:translateY(0)}
+@keyframes ppulse{0%,100%{box-shadow:0 4px 16px rgba(124,58,237,.3)}50%{box-shadow:0 6px 32px rgba(124,58,237,.6)}}
+.btn-play.playing{animation:ppulse 1.2s ease infinite}
+.btn-reveal{background:transparent;border:1.5px solid rgba(124,58,237,.28);border-radius:50px;padding:9px 20px;font-family:'Outfit',sans-serif;font-size:.87rem;font-weight:600;color:var(--purple);cursor:pointer;transition:all .18s}
+.btn-reveal:hover{background:var(--bg2);border-color:var(--purple)}
+.script-box{background:var(--bg2);border:1.5px solid rgba(124,58,237,.12);border-radius:11px;padding:16px 19px;font-size:.93rem;line-height:1.9;color:var(--text-med);display:none;margin-top:12px}
+.script-box.show{display:block}
+.script-box em{color:var(--purple-d);font-style:normal;font-weight:800}
+
+/* ── QUESTIONS ── */
+.qlist{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.qcard{background:var(--card);border:1.5px solid var(--border);border-radius:15px;padding:17px;box-shadow:0 2px 12px var(--shadow)}
+.qtext{font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:11px}
+.qnum{color:var(--purple);font-family:'Outfit',sans-serif;font-weight:900}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:var(--bg);border:1.5px solid rgba(124,58,237,.15);border-radius:10px;padding:10px 13px;text-align:left;color:var(--text);cursor:pointer;font-size:.9rem;font-family:'Nunito',sans-serif;transition:all .18s;line-height:1.4}
+.opt:hover:not(.disabled-opt){border-color:var(--purple-l);background:var(--bg2)}
+.opt.correct{background:var(--sbg);border-color:var(--success);color:var(--success);font-weight:700;cursor:default}
+.opt.wrong{background:var(--ebg);border-color:var(--error);color:var(--error);cursor:default}
+.opt.disabled-opt{cursor:not-allowed}
+.qfb{margin-top:8px;font-size:.87rem;font-weight:700;display:none}
+.qfb.show{display:block}.qfb.ok{color:var(--success)}.qfb.fail{color:var(--error)}
+
+/* ── READING ── */
+.rbox{background:var(--card);border:2px solid rgba(124,58,237,.15);border-radius:18px;padding:28px;font-size:1.04rem;line-height:2.15;margin-bottom:24px;box-shadow:0 4px 24px var(--shadow)}
+.v{color:var(--purple-d);font-weight:800;cursor:pointer;border-bottom:2px solid rgba(124,58,237,.3);transition:background .18s;display:inline}
+.v:hover{background:var(--bg2);border-radius:4px}
+.audio-sent-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border:1.5px solid rgba(124,58,237,.22);border-radius:50px;padding:5px 13px;font-size:.79rem;font-weight:700;color:var(--purple);cursor:pointer;margin-bottom:14px;transition:all .18s}
+.audio-sent-btn:hover{background:var(--bg3);border-color:var(--purple)}
+
+/* ── WRITING ── */
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;background:var(--bg2);border:1.5px solid rgba(124,58,237,.2);border-radius:13px;padding:14px;margin-bottom:20px}
+.wb-word{background:var(--card);border:1.5px solid rgba(124,58,237,.22);border-radius:50px;padding:5px 14px;font-family:'Outfit',sans-serif;font-weight:700;color:var(--purple-d);font-size:.9rem;cursor:pointer;transition:all .18s;user-select:none;box-shadow:0 2px 6px var(--shadow)}
+.wb-word:hover{background:var(--bg3);border-color:var(--purple-l)}
+.fill-list{display:flex;flex-direction:column;gap:12px}
+.fill-item{background:var(--card);border:1.5px solid var(--border);border-radius:13px;padding:16px 18px;box-shadow:0 2px 10px var(--shadow)}
+.fill-sent{font-size:.99rem;margin-bottom:8px;line-height:1.9;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fill-in{background:var(--bg);border:2px solid rgba(124,58,237,.2);border-radius:8px;padding:6px 13px;font-size:.9rem;color:var(--text);font-family:'Nunito',sans-serif;width:150px;outline:none;transition:border-color .2s}
+.fill-in:focus{border-color:var(--purple);background:#fff}
+.fill-in.ok{border-color:var(--success);color:var(--success);background:var(--sbg)}
+.fill-in.bad{border-color:var(--error);background:var(--ebg)}
+.fill-hint{font-size:.79rem;color:var(--text-dim);margin-top:3px}
+.fill-hint.ok{color:var(--success);font-weight:700}.fill-hint.bad{color:var(--error);font-weight:700}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--bg2);border:1.5px solid rgba(124,58,237,.2);border-radius:50px;padding:3px 10px;font-size:.75rem;font-weight:700;color:var(--purple);cursor:pointer;flex-shrink:0;transition:all .18s}
+.sbtn:hover{background:var(--bg3)}
+.btn-check{background:linear-gradient(135deg,var(--purple-d),var(--purple));border:none;border-radius:50px;padding:12px 30px;font-family:'Outfit',sans-serif;font-size:.97rem;font-weight:700;color:#fff;cursor:pointer;margin-top:20px;transition:all .18s;box-shadow:0 4px 16px rgba(124,58,237,.3)}
+.btn-check:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.score-box{background:var(--sbg);border:1.5px solid var(--sborder);border-radius:11px;padding:13px 20px;font-size:1rem;font-weight:700;color:#065f46;margin-top:13px;display:none}
+
+/* ── HOMEWORK ── */
+.hw-wrap{background:linear-gradient(135deg,var(--bg2),var(--bg));border:2px solid rgba(124,58,237,.18);border-radius:24px;padding:38px 34px;box-shadow:0 8px 40px var(--shadow)}
+.hw-main-title{font-family:'Outfit',sans-serif;font-size:1.85rem;font-weight:900;color:var(--purple-d);display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.hw-intro{font-size:.96rem;color:var(--text-dim);margin-bottom:32px}
+.hw-block{margin-bottom:40px}
+.hw-subtitle{font-family:'Outfit',sans-serif;font-size:1.18rem;font-weight:800;color:var(--purple);padding-bottom:8px;border-bottom:2px solid rgba(124,58,237,.15);margin-bottom:15px}
+.trans-list{display:flex;flex-direction:column;gap:12px}
+.trans-item{background:var(--card);border:1.5px solid var(--border);border-radius:13px;padding:16px 18px;box-shadow:0 2px 10px var(--shadow)}
+.trans-prompt{font-size:.96rem;font-weight:700;color:var(--purple-d);margin-bottom:8px}
+.trans-in{background:var(--bg);border:2px solid rgba(124,58,237,.2);border-radius:8px;padding:9px 15px;font-size:.97rem;color:var(--text);font-family:'Nunito',sans-serif;width:100%;outline:none;transition:border-color .2s}
+.trans-in:focus{border-color:var(--purple);background:#fff}
+.trans-in.ok{border-color:var(--success);color:var(--success);background:var(--sbg)}
+.trans-in.bad{border-color:var(--error)}
+.trans-fb{font-size:.83rem;margin-top:6px;display:none;font-weight:700}
+.trans-fb.show{display:block}.trans-fb.ok{color:var(--success)}.trans-fb.bad{color:var(--error)}
+
+/* ── CONGRATS CARD ── */
+.congrats-card{background:linear-gradient(135deg,var(--purple-xd),var(--purple-d),var(--purple));border-radius:22px;padding:40px 34px;text-align:center;color:#fff;margin-top:34px;box-shadow:0 20px 56px rgba(124,58,237,.38)}
+.congrats-card h2{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;margin-bottom:12px}
+.congrats-card p{font-size:1.05rem;color:rgba(255,255,255,.88);max-width:520px;margin:0 auto 18px}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:32px 18px;color:var(--text-dim);font-size:.87rem;border-top:2px solid rgba(124,58,237,.1);background:var(--bg2)}
+.footer strong{color:var(--purple)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:650px){
+  h2.st{font-size:1.8rem}.wcard h1{font-size:1.85rem}.wcard{padding:26px 18px}
+  .pv-grid{grid-template-columns:repeat(2,1fr)}.opts{grid-template-columns:1fr}
+  .hw-wrap{padding:22px 16px}.atop{flex-direction:column;align-items:flex-start}
+  .pv-eq{flex-direction:column;align-items:flex-start}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section{animation:fadeUp .4s ease}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-title">🎓 Clase de Inglés · Phrasal Verbs</div>
+    <div class="timer" id="timerDisplay">⏱ 40:00</div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+</header>
+
+<main>
+
+<!-- ══ BIENVENIDA ══ -->
+<div class="section">
+  <div class="wcard">
+    <span class="wemoji">🔗</span>
+    <h1>¡Bienvenido a los Phrasal Verbs!</h1>
+    <p class="lead">Hoy aprenderás uno de los temas más importantes del inglés real: los <strong>Phrasal Verbs</strong>. Son los que usan los nativos en canciones, películas y conversaciones diarias. ¡Sin ellos, el inglés no suena natural! 💜</p>
+    <p class="lead" style="margin-top:4px">👆 Haz <strong>click</strong> en cualquier phrasal verb para escuchar su pronunciación en inglés americano 🔊</p>
+    <div class="chips">
+      <span class="chip">⏱ 40 minutos</span>
+      <span class="chip">📐 Gramática</span>
+      <span class="chip">🎙 Listening</span>
+      <span class="chip">📖 Reading</span>
+      <span class="chip">✍️ Writing</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ ¿QUÉ SON LOS PHRASAL VERBS? ══ -->
+<div class="section">
+  <div class="badge">📐 Gramática · 12 min</div>
+  <h2 class="st">¿Qué son los <span class="neon">Phrasal Verbs</span>?</h2>
+  <p class="sub">La explicación más importante de toda la clase. ¡Léela con mucha atención!</p>
+
+  <div class="pv-explain-card">
+    <p style="font-size:1.02rem;color:var(--text-med);margin-bottom:16px">Un <strong style="color:var(--purple-d)">Phrasal Verb</strong> es la combinación de un <strong>verbo</strong> + una <strong>partícula</strong> (preposición o adverbio). Juntos crean un <strong style="color:var(--purple)">significado completamente nuevo</strong> que NO tiene nada que ver con el significado original de cada palabra.</p>
+
+    <div class="pv-eq">
+      <div class="part" onclick="speak('give')" style="cursor:pointer">give <span style="font-size:.7rem;color:var(--text-dim)">= dar</span></div>
+      <div class="op">+</div>
+      <div class="part" onclick="speak('up')" style="cursor:pointer">up <span style="font-size:.7rem;color:var(--text-dim)">= arriba</span></div>
+      <div class="op">≠</div>
+      <div class="result" onclick="speak('give up')">give up 🔊</div>
+      <div class="meaning">→ <strong>rendirse</strong> (¡NO significa "dar arriba"!)</div>
+    </div>
+
+    <div class="ex-alert">
+      <strong>⚠️ ¡Importante!</strong> NO puedes adivinar el significado de un phrasal verb traduciendo palabra por palabra.<br>
+      <span class="wrong">give + up = "dar arriba" ❌</span><br>
+      <span class="right">give up = rendirse / darse por vencido ✅</span>
+    </div>
+
+    <p style="color:var(--text-med);font-size:.96rem;margin-top:14px">Los phrasal verbs hay que <strong style="color:var(--purple-d)">memorizarlos como una unidad</strong>, igual que aprendiste vocabulario nuevo. La buena noticia: los más comunes se repiten mucho, así que con práctica los dominarás rápido.</p>
+  </div>
+
+  <div class="tip">
+    <strong>💡 ¿Por qué son tan importantes?</strong> Los phrasal verbs son ESENCIALES en el inglés hablado y escrito. Si escuchas una canción en inglés o ves una película, escucharás phrasal verbs cada pocos segundos. ¡Aprenderlos te abre un mundo nuevo!
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <h3 style="font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:900;margin:32px 0 6px;color:var(--text)">Los <span class="neon">Phrasal Verbs</span> más usados</h3>
+  <p style="color:var(--text-dim);font-size:.96rem;margin-bottom:20px">Haz click en cualquier tarjeta para escuchar el phrasal verb y su ejemplo en inglés americano.</p>
+
+  <div id="pvContainer"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ LISTENING ══ -->
+<div class="section">
+  <div class="badge">🎙 Listening · 8 min</div>
+  <h2 class="st"><span class="neon">Práctica</span> de<br>Comprensión Auditiva</h2>
+  <p class="sub">Escucha con atención. Trata de identificar los <strong style="color:var(--purple-d)">phrasal verbs</strong> que ya estudiaste cuando aparezcan en el audio.</p>
+  <div class="tip">
+    <strong>🎯 Instrucciones:</strong> Presiona <strong style="color:var(--purple)">▶ Reproducir Audio</strong>. Puedes escucharlo cuantas veces necesites antes de responder las preguntas.
+  </div>
+  <div class="acard">
+    <div class="atop">
+      <button class="btn-play" id="playBtn1" onclick="playAudio('class')">▶ Reproducir Audio</button>
+      <button class="btn-reveal" onclick="toggleScript('sc1',this)">👁 Ver transcripción</button>
+    </div>
+    <div class="script-box" id="sc1">
+      <strong style="color:var(--purple);font-family:'Outfit'">📄 Transcripción:</strong><br><br>
+      "Hi! I'm Laura. Let me tell you about my typical day. I <em>wake up</em> at six thirty every morning. I <em>get up</em>, <em>turn on</em> the radio, and <em>put on</em> my favorite music. After work, I usually <em>pick up</em> my kids from school. We come home, <em>take off</em> our shoes, and relax. Sometimes I <em>run out of</em> ideas for dinner, so I <em>look up</em> recipes online. My husband <em>calls back</em> if he misses my calls. At night, we <em>turn off</em> all the lights. On weekends, we <em>work out</em> at the gym and never <em>give up</em> on our healthy habits!"
+    </div>
+  </div>
+  <p style="font-weight:800;margin-bottom:12px;font-size:1.01rem;color:var(--text)">❓ Responde las preguntas. Haz click en la opción que creas correcta:</p>
+  <div class="qlist" id="listenQs"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ READING ══ -->
+<div class="section">
+  <div class="badge">📖 Reading · 8 min</div>
+  <h2 class="st"><span class="neon">Práctica</span> de<br>Comprensión Lectora</h2>
+  <p class="sub">Lee el texto. Los <strong style="color:var(--purple-d)">phrasal verbs</strong> están resaltados en morado — haz click sobre ellos para escuchar su pronunciación.</p>
+  <div class="tip">
+    <strong>📌 Estrategia:</strong> Lee el texto completo una vez para entender la idea general. Luego léelo de nuevo prestando atención a los phrasal verbs. ¡Intenta deducir su significado por el contexto!
+  </div>
+  <div class="rbox">
+    <button class="audio-sent-btn" onclick="speakFull('Tom had a very busy morning. He woke up late and had to hurry. He turned on the shower but there was no hot water. He put on his clothes quickly and ran to the bus stop. When he got on the bus, he found out that his wallet was in his jacket. He called back his boss to say he would be late. At the office, he turned on his computer and logged in. He looked up the files he needed for the meeting. During lunch, he ran out of money and had to ask a colleague for help. After work, he waited for the bus, took a taxi instead, and finally went back home. He was so tired that he took off his shoes, lay on the sofa, and gave up on making dinner. He ordered pizza instead!')">🔊 Escuchar texto completo</button>
+    <p>
+      Tom had a very busy morning. He <span class="v" onclick="speak('woke up')">woke up</span> late and had to hurry. He <span class="v" onclick="speak('turned on')">turned on</span> the shower but there was no hot water. He <span class="v" onclick="speak('put on')">put on</span> his clothes quickly and ran to the bus stop. When he <span class="v" onclick="speak('got on')">got on</span> the bus, he <span class="v" onclick="speak('found out')">found out</span> that his wallet was in his jacket. He <span class="v" onclick="speak('called back')">called back</span> his boss to say he would be late. At the office, he <span class="v" onclick="speak('turned on')">turned on</span> his computer and logged in. He <span class="v" onclick="speak('looked up')">looked up</span> the files he needed for the meeting. During lunch, he <span class="v" onclick="speak('ran out of')">ran out of</span> money and had to ask a colleague for help. After work, he <span class="v" onclick="speak('went back')">went back</span> home. He was so tired that he <span class="v" onclick="speak('took off')">took off</span> his shoes, lay on the sofa, and <span class="v" onclick="speak('gave up')">gave up</span> on making dinner. He ordered pizza instead!
+    </p>
+  </div>
+  <p style="font-weight:800;margin-bottom:12px;font-size:1.01rem;color:var(--text)">❓ Responde las preguntas sobre el texto:</p>
+  <div class="qlist" id="readQs"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ WRITING ══ -->
+<div class="section">
+  <div class="badge">✍️ Writing · 7 min</div>
+  <h2 class="st"><span class="neon">Práctica</span><br>de Escritura</h2>
+  <p class="sub">Completa cada oración con el phrasal verb correcto del banco de palabras. Escríbelo exactamente como aparece.</p>
+  <div class="tip">
+    <strong>📝 Instrucciones:</strong> Usa las palabras del <strong style="color:var(--purple)">banco de palabras</strong> para completar los espacios en blanco. Haz click en cada palabra para escucharla. Cuando termines, presiona <strong style="color:var(--purple)">Verificar respuestas</strong>.
+  </div>
+  <p style="font-weight:700;color:var(--purple-d);margin-bottom:8px;font-size:.94rem">📦 Banco de Palabras:</p>
+  <div class="wordbank" id="wbank"></div>
+  <div class="fill-list" id="fillList"></div>
+  <br>
+  <button class="btn-check" onclick="checkFill()">✅ Verificar respuestas</button>
+  <div class="score-box" id="fillScore"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ TAREA ══ -->
+<div class="section">
+  <div class="badge">🏠 Tarea para el Hogar</div>
+  <h2 class="st">Tu <span class="neon">Tarea</span> de Hoy</h2>
+  <p class="sub">¡Excelente trabajo en clase! Ahora refuerza lo aprendido en casa. Todo el material está aquí — no necesitas buscar nada externo.</p>
+
+  <div class="hw-wrap">
+    <div class="hw-main-title">🏠 Tarea para Casa</div>
+    <p class="hw-intro">Dedica unos 20–25 minutos a estos tres ejercicios. Intenta hacerlos sin mirar los apuntes de la clase. ¡Los phrasal verbs se aprenden usándolos!</p>
+
+    <!-- HW LISTENING -->
+    <div class="hw-block">
+      <div class="hw-subtitle">🎙 Tarea 1 — Listening (Comprensión Auditiva)</div>
+      <p style="color:var(--text-dim);font-size:.93rem;margin-bottom:13px">Escucha el audio y responde las preguntas. Puedes escucharlo cuantas veces necesites.</p>
+      <div class="acard">
+        <div class="atop">
+          <button class="btn-play" id="hwPlayBtn" onclick="playAudio('hw')">▶ Reproducir Audio</button>
+          <button class="btn-reveal" onclick="toggleScript('hwSc',this)">👁 Ver transcripción</button>
+        </div>
+        <div class="script-box" id="hwSc">
+          <strong style="color:var(--purple);font-family:'Outfit'">📄 Transcripción:</strong><br><br>
+          "Hello! My name is Peter. Let me tell you what happened yesterday. I <em>woke up</em> early and <em>turned on</em> the coffee machine. I <em>put on</em> my running shoes and went to the park to <em>work out</em>. On my way back, I <em>picked up</em> a newspaper from the store. When I got home, I <em>found out</em> that my friend had called me. I <em>called</em> him <em>back</em> immediately. He told me that we <em>ran out of</em> time to prepare for our presentation. We <em>looked up</em> information online for two hours. We finally <em>gave up</em> at midnight and decided to finish in the morning. I <em>took off</em> my glasses, <em>turned off</em> the lights, and went to bed."
+        </div>
+      </div>
+      <div class="qlist" id="hwListenQs"></div>
+    </div>
+
+    <!-- HW READING -->
+    <div class="hw-block">
+      <div class="hw-subtitle">📖 Tarea 2 — Reading (Comprensión Lectora)</div>
+      <p style="color:var(--text-dim);font-size:.93rem;margin-bottom:13px">Lee el texto y responde las preguntas. Haz click en los phrasal verbs morados para escucharlos.</p>
+      <div class="rbox">
+        <button class="audio-sent-btn" onclick="speakFull('Lisa had an interesting day at the shopping mall. First, she looked for a parking spot for twenty minutes. When she finally got in the mall, she went to her favorite store. She tried on five different dresses and finally put on the blue one. She was looking for a birthday gift for her mom when she found out about a big sale. She called back her sister to tell her the good news. While waiting, Lisa ran out of battery on her phone. She looked up a charging station and found one near the food court. After shopping, they waited for the bus together. When they got on the bus, they talked about the day and laughed a lot. Lisa got off at her stop, went back home, and was very happy with her purchases.')">🔊 Escuchar texto completo</button>
+        <p>
+          Lisa had an interesting day at the shopping mall. First, she <span class="v" onclick="speak('looked for')">looked for</span> a parking spot for twenty minutes. When she finally got in the mall, she went to her favorite store. She <span class="v" onclick="speak('tried on')">tried on</span> five different dresses and finally <span class="v" onclick="speak('put on')">put on</span> the blue one. She was looking for a birthday gift for her mom when she <span class="v" onclick="speak('found out')">found out</span> about a big sale. She <span class="v" onclick="speak('called back')">called back</span> her sister to tell her the good news. While waiting, Lisa <span class="v" onclick="speak('ran out of')">ran out of</span> battery on her phone. She <span class="v" onclick="speak('looked up')">looked up</span> a charging station and found one near the food court. After shopping, they <span class="v" onclick="speak('got on')">got on</span> the bus and talked about the day. Lisa <span class="v" onclick="speak('got off')">got off</span> at her stop, <span class="v" onclick="speak('went back')">went back</span> home, and was very happy with her purchases.
+        </p>
+      </div>
+      <div class="qlist" id="hwReadQs"></div>
+    </div>
+
+    <!-- HW WRITING -->
+    <div class="hw-block">
+      <div class="hw-subtitle">✍️ Tarea 3 — Writing (Traducción al inglés)</div>
+      <p style="color:var(--text-dim);font-size:.93rem;margin-bottom:13px">Traduce las oraciones al inglés usando los phrasal verbs que aprendiste. Escribe tu respuesta en el cuadro y presiona Verificar cuando termines todo.</p>
+      <div class="trans-list" id="transList"></div>
+      <br>
+      <button class="btn-check" onclick="checkTrans()">✅ Verificar traducciones</button>
+      <div class="score-box" id="transScore"></div>
+    </div>
+  </div>
+
+  <!-- CONGRATS -->
+  <div class="congrats-card">
+    <span style="font-size:3.5rem;display:block;margin-bottom:14px">🏆</span>
+    <h2>¡Clase completada!</h2>
+    <p>Los phrasal verbs son un paso gigante hacia el inglés real. Sigue practicando — entre más los uses, más naturales te van a sonar. <strong>¡Tú puedes!</strong></p>
+    <div class="chips">
+      <span class="chip">🌟 ¡Excelente esfuerzo!</span>
+      <span class="chip">🔗 ¡Phrasal Verbs dominados!</span>
+      <span class="chip">💜 ¡Sigue adelante!</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <strong>Clase de Inglés — Phrasal Verbs</strong> · Nivel Principiante<br>
+  "El idioma es el mapa de una cultura. Aprende el lenguaje y conocerás la gente." 🌍
+</footer>
+
+<script>
+// ════════════ SPEECH ════════════
+let voices=[];
+if('speechSynthesis' in window){function lv(){voices=window.speechSynthesis.getVoices();}lv();window.speechSynthesis.onvoiceschanged=lv;}
+function getVoice(){
+  const p=['Samantha','Alex','Google US English','Microsoft Zira','Karen'];
+  for(const n of p){const v=voices.find(v=>v.name.includes(n));if(v)return v;}
+  return voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'))||null;
+}
+function speak(text,rate=0.82){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=rate;u.pitch=1;
+  const v=getVoice();if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+function speakFull(t){speak(t,0.78);}
+
+const scripts={
+  class:"Hi! I'm Laura. Let me tell you about my typical day. I wake up at six thirty every morning. I get up, turn on the radio, and put on my favorite music. After work, I usually pick up my kids from school. We come home, take off our shoes, and relax. Sometimes I run out of ideas for dinner, so I look up recipes online. My husband calls back if he misses my calls. At night, we turn off all the lights. On weekends, we work out at the gym and never give up on our healthy habits!",
+  hw:"Hello! My name is Peter. Let me tell you what happened yesterday. I woke up early and turned on the coffee machine. I put on my running shoes and went to the park to work out. On my way back, I picked up a newspaper from the store. When I got home, I found out that my friend had called me. I called him back immediately. He told me that we ran out of time to prepare for our presentation. We looked up information online for two hours. We finally gave up at midnight and decided to finish in the morning. I took off my glasses, turned off the lights, and went to bed."
+};
+let curBtn=null;
+function playAudio(k){
+  const id=k==='class'?'playBtn1':'hwPlayBtn';
+  const btn=document.getElementById(id);
+  if(curBtn&&curBtn!==btn)curBtn.classList.remove('playing');
+  curBtn=btn;btn.classList.add('playing');
+  speak(scripts[k],0.78);
+  const words=scripts[k].split(' ').length;
+  setTimeout(()=>btn.classList.remove('playing'),Math.ceil((words/2.2)*1000));
+}
+function toggleScript(id,btn){
+  const el=document.getElementById(id);
+  if(el.classList.contains('show')){el.classList.remove('show');btn.textContent='👁 Ver transcripción';}
+  else{el.classList.add('show');btn.textContent='👁 Ocultar transcripción';}
+}
+
+// ════════════ TIMER ════════════
+let elapsed=0,total=2400;
+setInterval(()=>{
+  elapsed++;const r=total-elapsed;
+  if(r<=0){document.getElementById('timerDisplay').textContent='⏱ ¡Tiempo!';return;}
+  const m=String(Math.floor(r/60)).padStart(2,'0');
+  const s=String(r%60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent=`⏱ ${m}:${s}`;
+  document.getElementById('progFill').style.width=((elapsed/total)*100)+'%';
+},1000);
+
+// ════════════ PHRASAL VERB DATA ════════════
+const pvCategories=[
+  {icon:'🌅',name:'Rutina Diaria',sub:'Daily Routine',verbs:[
+    {pv:'wake up',es:'despertarse',ex:'I wake up at 7 AM every day.',audio:'Wake up. I wake up at seven AM every day.'},
+    {pv:'get up',es:'levantarse de la cama',ex:'She gets up after her alarm rings.',audio:'Get up. She gets up after her alarm rings.'},
+    {pv:'turn on',es:'encender / prender',ex:'He turns on the TV when he gets home.',audio:'Turn on. He turns on the TV when he gets home.'},
+    {pv:'turn off',es:'apagar',ex:'Please turn off the lights.',audio:'Turn off. Please turn off the lights.'},
+    {pv:'put on',es:'ponerse (ropa / música)',ex:'She put on her jacket. It\'s cold!',audio:'Put on. She put on her jacket. It\'s cold!'},
+    {pv:'take off',es:'quitarse (ropa) / despegar',ex:'Take off your shoes at the door.',audio:'Take off. Take off your shoes at the door.'},
+  ]},
+  {icon:'📱',name:'Comunicación',sub:'Communication',verbs:[
+    {pv:'call back',es:'devolver la llamada',ex:'I missed your call. I\'ll call you back!',audio:'Call back. I missed your call. I\'ll call you back!'},
+    {pv:'hang up',es:'colgar el teléfono',ex:'Don\'t hang up! I need to tell you something.',audio:'Hang up. Don\'t hang up! I need to tell you something.'},
+    {pv:'look up',es:'buscar información',ex:'Look up the word in the dictionary.',audio:'Look up. Look up the word in the dictionary.'},
+    {pv:'find out',es:'descubrir / enterarse',ex:'I found out that she moved to Canada.',audio:'Find out. I found out that she moved to Canada.'},
+    {pv:'log in',es:'iniciar sesión',ex:'Log in to your account to continue.',audio:'Log in. Log in to your account to continue.'},
+    {pv:'log out',es:'cerrar sesión',ex:'Always log out on public computers.',audio:'Log out. Always log out on public computers.'},
+  ]},
+  {icon:'💪',name:'Acciones',sub:'Actions',verbs:[
+    {pv:'give up',es:'rendirse / darse por vencido',ex:'Don\'t give up! You can do it!',audio:'Give up. Don\'t give up! You can do it!'},
+    {pv:'pick up',es:'recoger / levantar',ex:'Can you pick up the kids from school?',audio:'Pick up. Can you pick up the kids from school?'},
+    {pv:'throw away',es:'tirar / botar / desechar',ex:'Throw away the old food in the fridge.',audio:'Throw away. Throw away the old food in the fridge.'},
+    {pv:'work out',es:'hacer ejercicio / funcionar',ex:'She works out at the gym every morning.',audio:'Work out. She works out at the gym every morning.'},
+    {pv:'run out of',es:'quedarse sin (algo)',ex:'We ran out of coffee. Can you buy some?',audio:'Run out of. We ran out of coffee. Can you buy some?'},
+    {pv:'try on',es:'probarse (ropa)',ex:'Can I try on these jeans?',audio:'Try on. Can I try on these jeans?'},
+  ]},
+  {icon:'🚗',name:'Movimiento & Lugar',sub:'Movement & Place',verbs:[
+    {pv:'get in',es:'subirse (al carro)',ex:'Get in the car! We\'re late!',audio:'Get in. Get in the car! We\'re late!'},
+    {pv:'get off',es:'bajarse (bus/tren)',ex:'We get off at the next stop.',audio:'Get off. We get off at the next stop.'},
+    {pv:'go back',es:'volver / regresar',ex:'I want to go back home.',audio:'Go back. I want to go back home.'},
+    {pv:'come in',es:'entrar / pasar',ex:'Come in! The door is open.',audio:'Come in. Come in! The door is open.'},
+    {pv:'look for',es:'buscar (a alguien o algo)',ex:'I\'m looking for my keys.',audio:'Look for. I\'m looking for my keys.'},
+    {pv:'get on',es:'subirse (bus/tren/avión)',ex:'Get on the bus quickly!',audio:'Get on. Get on the bus quickly!'},
+  ]},
+];
+
+function buildPV(){
+  const c=document.getElementById('pvContainer');
+  pvCategories.forEach(cat=>{
+    const block=document.createElement('div');block.className='cat-block';
+    block.innerHTML=`
+      <div class="cat-header">
+        <span class="cat-icon">${cat.icon}</span>
+        <div><div class="cat-name">${cat.name}</div><div class="cat-sub">${cat.sub}</div></div>
+      </div>
+      <div class="pv-grid">
+        ${cat.verbs.map(v=>`
+          <div class="pvcard" onclick="speak('${v.audio.replace(/'/g,"\\'")}')">
+            <div class="pv-word">${v.pv}</div>
+            <div class="pv-es">${v.es}</div>
+            <div class="pv-ex">"${v.ex}"</div>
+            <div class="pv-audio-row">
+              <button class="pv-sbtn" onclick="event.stopPropagation();speak('${v.pv}')">🔊 phrasal verb</button>
+              <button class="pv-sbtn" onclick="event.stopPropagation();speak('${v.ex.replace(/'/g,"\\'")}')">🔊 ejemplo</button>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    c.appendChild(block);
+  });
+}
+
+// ════════════ QUESTIONS (NO REVEAL) ════════════
+function buildQs(data,id){
+  const c=document.getElementById(id);
+  data.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='qcard';
+    d.innerHTML=`
+      <div class="qtext"><span class="qnum">${qi+1}.</span> ${q.q}</div>
+      <div class="opts" id="opts_${id}_${qi}">
+        ${q.opts.map((o,oi)=>`<button class="opt" onclick="chkOpt(this,${qi},${oi},'${id}',${q.c})">${o}</button>`).join('')}
+      </div>
+      <div class="qfb" id="fb_${id}_${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+function chkOpt(btn,qi,oi,cid,c){
+  if(btn.classList.contains('disabled-opt'))return;
+  const fb=document.getElementById(`fb_${cid}_${qi}`);
+  if(oi===c){
+    btn.classList.add('correct');
+    document.querySelectorAll(`#opts_${cid}_${qi} .opt`).forEach(o=>{o.classList.add('disabled-opt');});
+    fb.textContent='✅ ¡Correcto! ¡Muy bien!';fb.className='qfb show ok';
+  } else {
+    btn.classList.add('wrong','disabled-opt');
+    fb.textContent='❌ No es correcta. ¡Intenta con otra opción!';fb.className='qfb show fail';
+  }
+}
+
+// ════════════ QUESTION DATA ════════════
+const listenQData=[
+  {q:'¿A qué hora se despierta Laura?',opts:['A las 5:30 AM','A las 7:00 AM','A las 6:30 AM','A las 8:00 AM'],c:2},
+  {q:'¿Qué enciende Laura por la mañana?',opts:['El televisor','El computador','La cafetera','La radio'],c:3},
+  {q:'¿A quiénes recoge (picks up) Laura después del trabajol?',opts:['A sus padres','A sus amigos','A sus hijos','A su esposo'],c:2},
+  {q:'¿Qué hace Laura cuando se le acaban las ideas para la cena?',opts:['Llama a un restaurante','Busca recetas en línea','Le pregunta a su esposo','Va al supermercado'],c:1},
+  {q:'¿Qué hacen Laura y su esposo los fines de semana?',opts:['Van de compras','Hacen ejercicio en el gimnasio','Ven películas','Viajan'],c:1},
+];
+const readQData=[
+  {q:'¿Por qué Tom salió corriendo por la mañana?',opts:['Perdió su billetera','Se despertó tarde','El taxi llegó temprano','El bus no pasó'],c:1},
+  {q:'¿Qué problema tuvo Tom con la ducha?',opts:['No había agua','No había agua caliente','La ducha estaba rota','El baño estaba ocupado'],c:1},
+  {q:'¿Qué descubrió (found out) Tom en el bus?',opts:['Que el bus iba en dirección equivocada','Que había olvidado su teléfono','Que su billetera estaba en su chaqueta','Que su jefe lo había llamado'],c:2},
+  {q:'¿Qué le pasó a Tom durante el almuerzo?',opts:['Se le perdió la comida','Se quedó sin dinero','Llegó tarde al almuerzo','Se olvidó de comer'],c:1},
+  {q:'¿Qué hizo Tom cuando llegó a casa?',opts:['Cocinó la cena','Se fue a dormir inmediatamente','Se quitó los zapatos y se rindió de cocinar','Llamó a sus amigos'],c:2},
+];
+
+// ════════════ WRITING ════════════
+const wbWords=['wake up','give up','look up','throw away','pick up','work out','turn on','find out','run out of','call back'];
+const fillData=[
+  {blank:'wake up',pre:'Every morning, I',post:'at 7 AM. It\'s time to start the day!',hint:'Pista: despertarse',audio:'Every morning I wake up at seven AM.'},
+  {blank:'give up',pre:'Never',post:'! You can do it! Keep going!',hint:'Pista: rendirse',audio:'Never give up! You can do it! Keep going!'},
+  {blank:'look up',pre:'When I don\'t know a word, I',post:'its meaning online.',hint:'Pista: buscar información',audio:'When I don\'t know a word, I look up its meaning online.'},
+  {blank:'throw away',pre:'I always',post:'old things I don\'t need anymore.',hint:'Pista: tirar/botar',audio:'I always throw away old things I don\'t need anymore.'},
+  {blank:'pick up',pre:'I always',post:'my friends from their houses on weekends.',hint:'Pista: recoger a alguien',audio:'I always pick up my friends from their houses on weekends.'},
+  {blank:'work out',pre:'I',post:'at the park every morning. It\'s great for my health!',hint:'Pista: hacer ejercicio',audio:'I work out at the park every morning. It\'s great for my health!'},
+  {blank:'turn on',pre:'I',post:'the TV when I get home from work.',hint:'Pista: encender/prender',audio:'I turn on the TV when I get home from work.'},
+  {blank:'find out',pre:'I',post:'that my best friend is getting married!',hint:'Pista: descubrir/enterarse',audio:'I find out that my best friend is getting married!'},
+  {blank:'run out of',pre:'Sometimes I',post:'money before the end of the month.',hint:'Pista: quedarse sin algo',audio:'Sometimes I run out of money before the end of the month.'},
+  {blank:'call back',pre:'I always',post:'my mom if I miss her call.',hint:'Pista: devolver la llamada',audio:'I always call back my mom if I miss her call.'},
+];
+
+function buildWBank(){
+  const wb=document.getElementById('wbank');
+  wbWords.forEach(w=>{
+    const s=document.createElement('span');s.className='wb-word';s.textContent=w;
+    s.onclick=()=>speak(w);wb.appendChild(s);
+  });
+}
+function buildFill(){
+  const fl=document.getElementById('fillList');
+  fillData.forEach((ex,i)=>{
+    const d=document.createElement('div');d.className='fill-item';
+    const safeAudio=ex.audio.replace(/'/g,"\\'");
+    d.innerHTML=`
+      <div class="fill-sent">
+        <button class="sbtn" onclick="speak('${safeAudio}')">🔊</button>
+        <span>${ex.pre}</span>
+        <input type="text" class="fill-in" id="fi_${i}" placeholder="phrasal verb..." autocomplete="off" spellcheck="false">
+        <span>${ex.post}</span>
+      </div>
+      <div class="fill-hint" id="fh_${i}">${ex.hint}</div>`;
+    fl.appendChild(d);
+  });
+}
+function checkFill(){
+  let ok=0;
+  fillData.forEach((ex,i)=>{
+    const inp=document.getElementById(`fi_${i}`);
+    const fh=document.getElementById(`fh_${i}`);
+    if(inp.classList.contains('ok')){ok++;return;}
+    const val=inp.value.trim().toLowerCase();
+    if(val===ex.blank.toLowerCase()){
+      inp.className='fill-in ok';inp.disabled=true;
+      fh.textContent='✅ ¡Correcto!';fh.className='fill-hint ok';ok++;
+    } else {
+      inp.className='fill-in bad';
+      fh.textContent='❌ Incorrecto. ¡Inténtalo de nuevo!';fh.className='fill-hint bad';
+    }
+  });
+  const s=document.getElementById('fillScore');s.style.display='block';
+  const n=fillData.length;
+  const msg=ok>=n?'¡Perfecto! 🎉':ok>=8?'¡Casi perfecto! 💪':ok>=6?'¡Muy bien! Sigue intentando las incorrectas 🌟':'Repasa los phrasal verbs e inténtalo de nuevo 💜';
+  s.textContent=`📊 Resultado: ${ok}/${n} correctas. ${msg}`;
+}
+
+// ════════════ HW QUESTIONS ════════════
+const hwListenQData=[
+  {q:'¿Qué encendió Peter primero al levantarse?',opts:['La radio','El televisor','La máquina de café','El computador'],c:2},
+  {q:'¿A dónde fue Peter a hacer ejercicio (work out)?',opts:['Al gimnasio','A la piscina','Al parque','Al estadio'],c:2},
+  {q:'¿Qué recogió (picked up) Peter de camino a casa?',opts:['Comida del mercado','Un periódico','Un paquete','Medicinas'],c:1},
+  {q:'¿Qué descubrió (found out) Peter cuando llegó a casa?',opts:['Que había llegado un paquete','Que su amigo le había llamado','Que no había comida','Que la luz no funcionaba'],c:1},
+  {q:'¿Por qué Peter y su amigo se rindieron (gave up) a medianoche?',opts:['Estaban muy cansados','No tenían internet','Decidieron terminar en la mañana','La presentación fue cancelada'],c:2},
+];
+const hwReadQData=[
+  {q:'¿Cuánto tiempo buscó (looked for) Lisa para estacionar?',opts:['Diez minutos','Treinta minutos','Cinco minutos','Veinte minutos'],c:3},
+  {q:'¿Cuántos vestidos se probó (tried on) Lisa?',opts:['Tres','Cuatro','Cinco','Seis'],c:2},
+  {q:'¿Qué descubrió (found out) Lisa en la tienda?',opts:['Que había un vestido perfecto','Que la tienda cerraría pronto','Que había una gran oferta','Que su tarjeta no funcionaba'],c:2},
+  {q:'¿Por qué Lisa buscó (looked up) una estación de carga?',opts:['Su teléfono se cayó','Se quedó sin batería','El cargador se rompió','Olvidó su cargador en casa'],c:1},
+  {q:'¿Cómo regresó (went back) Lisa a casa?',opts:['En taxi','En carro','En bus (got on the bus, got off at her stop)','A pie (caminando)'],c:2},
+];
+
+// ════════════ TRANSLATIONS ════════════
+const transData=[
+  {es:'1. Yo me despierto a las 7 de la mañana.',en:'I wake up at 7 in the morning.',keys:['wake up','7','morning']},
+  {es:'2. Ella apagó las luces antes de salir.',en:'She turned off the lights before leaving.',keys:['turned off','lights']},
+  {es:'3. ¡No te rindas! El inglés es posible.',en:"Don't give up! English is possible.",keys:['give up','english']},
+  {es:'4. Él recogió a su mamá del aeropuerto.',en:'He picked up his mom from the airport.',keys:['picked up','mom','airport']},
+  {es:'5. Necesito buscar ese número en internet.',en:'I need to look up that number online.',keys:['look up','number','online']},
+  {es:'6. Se quedaron sin gasolina en la carretera.',en:'They ran out of gas on the road.',keys:['ran out of','gas']},
+  {es:'7. Ella se probó tres faldas diferentes.',en:'She tried on three different skirts.',keys:['tried on','skirts']},
+  {es:'8. ¿Descubriste la verdad?',en:'Did you find out the truth?',keys:['find out','truth']},
+];
+function buildTrans(){
+  const tl=document.getElementById('transList');
+  transData.forEach((t,i)=>{
+    const d=document.createElement('div');d.className='trans-item';
+    d.innerHTML=`
+      <div class="trans-prompt">🇪🇸 ${t.es}</div>
+      <input type="text" class="trans-in" id="tr_${i}" placeholder="Escribe en inglés aquí..." autocomplete="off" spellcheck="false">
+      <div class="trans-fb" id="trfb_${i}"></div>`;
+    tl.appendChild(d);
+  });
+}
+function checkTrans(){
+  let ok=0;
+  transData.forEach((t,i)=>{
+    const inp=document.getElementById(`tr_${i}`);
+    const fb=document.getElementById(`trfb_${i}`);
+    if(inp.classList.contains('ok')){ok++;return;}
+    const val=inp.value.trim().toLowerCase().replace(/['']/g,"'");
+    const hit=t.keys.every(k=>val.includes(k.toLowerCase().replace(/['']/g,"'")))&&val.length>3;
+    if(hit){
+      inp.className='trans-in ok';inp.disabled=true;
+      fb.textContent='✅ ¡Muy bien!';fb.className='trans-fb show ok';ok++;
+    } else {
+      inp.className='trans-in bad';
+      fb.textContent='❌ No es correcto. ¡Inténtalo de nuevo!';fb.className='trans-fb show bad';
+    }
+  });
+  const s=document.getElementById('transScore');s.style.display='block';
+  const n=transData.length;
+  const msg=ok>=n?'¡Increíble! 🌟 ¡Dominas los Phrasal Verbs!':ok>=6?'¡Muy buen trabajo! 💪':ok>=4?'¡Sigue intentando! 🚀':'Repasa los phrasal verbs de la clase e inténtalo de nuevo 💜';
+  s.textContent=`📊 Resultado: ${ok}/${n} correctas. ${msg}`;
+}
+
+// ════════════ INIT ════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  buildPV();
+  buildQs(listenQData,'listenQs');
+  buildQs(readQData,'readQs');
+  buildWBank();buildFill();
+  buildQs(hwListenQData,'hwListenQs');
+  buildQs(hwReadQData,'hwReadQs');
+  buildTrans();
+});
+</script>
+</body>
+</html>
